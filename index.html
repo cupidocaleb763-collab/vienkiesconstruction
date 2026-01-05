@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vienkies Construction | Civil, Roads & Infrastructure</title>
+  <meta name="description" content="Vienkies Construction - professional contractor for civil works, road construction, security services and infrastructure tenders.">
+
+  <style>
+    /* ---- Global Styles ---- */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #f5b301;
+      --primary-dark: #c48b00;
+      --accent: #0d47a1;
+      --bg: #070b10;
+      --bg-light: #f4f5f7;
+      --bg-card: #ffffff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --white: #ffffff;
+      --border-soft: #e5e7eb;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.15);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-main);
+      background: #ffffff;
+      scroll-behavior: smooth;
+    }
+
+    /* ---- Layout ---- */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .bg-light {
+      background: var(--bg-light);
+    }
+
+    .bg-dark {
+      background: radial-gradient(circle at top, #1f2937 0, #020617 55%, #000000 100%);
+      color: var(--white);
+    }
+
+    /* ---- Navbar ---- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(16px);
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .nav-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0.5rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--white);
+      font-size: 0.96rem;
+    }
+
+    .logo-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      color: #111827;
+      font-weight: 800;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.3rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: rgba(249, 250, 251, 0.85);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 0.1rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.2rem;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ---- Hero ---- */
+    .hero {
+      background: radial-gradient(circle at top left, #111827 0, #020617 55%, #000000 100%);
+      color: var(--white);
+      padding: 5.5rem 0 4.5rem;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #9ca3af;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.2rem, 3.2vw, 3.2rem);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+
+    .hero-highlight {
+      color: var(--primary);
+    }
+
+    .hero-text p {
+      max-width: 36rem;
+      color: rgba(249, 250, 251, 0.75);
+    }
+
+    .hero-actions {
+      margin: 1.8rem 0 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .hero-note {
+      font-size: 0.9rem;
+      color: rgba(209, 213, 219, 0.9);
+      margin-top: 0.4rem;
+    }
+
+    .hero-note a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .hero-image {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-card {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 26px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      max-width: 360px;
+    }
+
+    .hero-card-header {
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid rgba(55, 65, 81, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #e5e7eb;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 250, 252, 0.15);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #d1d5db;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      color: #bbf7d0;
+      font-size: 0.7rem;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .hero-card-body {
+      padding: 1.2rem 1.3rem 1.5rem;
+    }
+
+    .hero-metric-row {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-metric {
+      flex: 1 1 45%;
+      min-width: 130px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 14px;
+      padding: 0.75rem 0.8rem;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .hero-metric-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #9ca3af;
+      margin-bottom: 0.15rem;
+    }
+
+    .hero-metric-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #f9fafb;
+    }
+
+    .hero-card-body p {
+      margin: 0.7rem 0 0;
+      font-size: 0.8rem;
+      color: #d1d5db;
+    }
+
+    /* ---- Buttons ---- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.5rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.08s ease;
+      white-space: nowrap;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #111827;
+    }
+
+    .btn.primary:hover {
+      background: linear-gradient(135deg, #ffd266, var(--primary));
+      transform: translateY(-1px);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #e5e7eb;
+    }
+
+    .btn.secondary:hover {
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .btn.outline-dark {
+      background: transparent;
+      border-color: rgba(31, 41, 55, 0.7);
+      color: #111827;
+    }
+
+    .btn.outline-dark:hover {
+      background: rgba(249, 250, 251, 0.9);
+    }
+
+    .btn.full-width {
+      width: 100%;
+    }
+
+    /* ---- Sections ---- */
+    .section-title {
+      font-size: 1.7rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      margin: 0 0 2.3rem;
+      color: var(--text-muted);
+      max-width: 34rem;
+    }
+
+    .section-subtitle.light {
+      color: rgba(209, 213, 219, 0.9);
+    }
+
+    .light {
+      color: #ffffff;
+    }
+
+    /* ---- Grid / Cards ---- */
+    .grid-3 {
+      display: grid;
+      gap: 1.8rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.05);
+      padding: 1.5rem 1.4rem 1.6rem;
+    }
+
+    .service-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(245, 179, 1, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .service-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .service-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .service-meta {
+      margin-top: 0.75rem;
+      font-size: 0.82rem;
+      color: #4b5563;
+    }
+
+    /* ---- Projects ---- */
+    .project-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr);
+      gap: 2.4rem;
+      align-items: start;
+    }
+
+    .project-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.04);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #4b5563;
+      margin-bottom: 0.8rem;
+    }
+
+    .project-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.5rem 0 0;
+      font-size: 0.92rem;
+      color: #4b5563;
+    }
+
+    .project-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .project-stats {
+      background: #020617;
+      color: #e5e7eb;
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.5rem 1.6rem;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
+    .project-stats h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.05rem;
+      color: #f9fafb;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 0.7rem;
+      font-size: 0.86rem;
+    }
+
+    .stat-item {
+      padding: 0.55rem 0.7rem;
+      border-radius: 0.9rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(75, 85, 99, 0.8);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #9ca3af;
+      margin-bottom: 0.1rem;
+    }
+
+    .stat-value {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+    }
+
+    /* ---- Why Us ---- */
+    .why-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.4rem;
+      align-items: start;
+    }
+
+    .bullet-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.95rem;
+      color: #4b5563;
+    }
+
+    .bullet-list li {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .bullet-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--primary);
+      margin-top: 0.38rem;
+      flex-shrink: 0;
+    }
+
+    .badge-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.1rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.04);
+      color: #374151;
+      border: 1px dashed rgba(156, 163, 175, 0.8);
+    }
+
+    .panel {
+      background: rgba(245, 179, 1, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.5rem 1.5rem;
+      border: 1px solid rgba(245, 179, 1, 0.45);
+      font-size: 0.92rem;
+      color: #4b5563;
+    }
+
+    .panel strong {
+      color: #111827;
+    }
+
+    /* ---- Contact ---- */
+    .contact-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2.4rem;
+      align-items: center;
+    }
+
+    .contact-details {
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.7rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    .contact-line {
+      margin: 0 0 0.6rem;
+      font-size: 0.94rem;
+      color: #e5e7eb;
+    }
+
+    .contact-details a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .contact-note {
+      margin-top: 0.6rem;
+      font-size: 0.83rem;
+      color: #9ca3af;
+    }
+
+    /* ---- Footer ---- */
+    .footer {
+      padding: 1.3rem 0 1.5rem;
+      background: #020617;
+      color: rgba(148, 163, 184, 0.9);
+      font-size: 0.85rem;
+    }
+
+    .footer-content {
+      text-align: center;
+    }
+
+    /* ---- Utilities ---- */
+    .center {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 960px) {
+      .hero-content {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-image {
+        order: -1;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .project-layout,
+      .why-grid,
+      .contact-content {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+      }
+
+      .nav-links {
+        gap: 0.9rem;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        padding-top: 4.5rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .section {
+        padding: 3.3rem 0;
+      }
+
+      .contact-details {
+        padding: 1.3rem 1.2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">
+        <div class="logo-badge">V</div>
+        VIENKIES <span>CONSTRUCTION</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <div class="hero-text">
+          <div class="hero-kicker">Civil Works • Road Construction • Security Services • Infrastructure Tenders</div>
+          <h1>
+            Reliable <span class="hero-highlight">Construction Partner</span><br />
+            for Public & Private Tenders
+          </h1>
+          <p>
+            Vienkies Construction delivers quality civil, road, security and infrastructure projects on time and
+            within budget. We support municipalities, government departments and private clients with
+            compliant tendering and professional site management.
+          </p>
+          <div class="hero-actions">
+            <!-- WhatsApp: 27 is South Africa country code, 061 840 0858 -->
+            <a class="btn primary"
+               href="https://wa.me/27618400858?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20construction%20tender."
+               target="_blank"
+               rel="noopener noreferrer">
+              WhatsApp Vienkies Construction
+            </a>
+            <a class="btn secondary" href="#services">
+              View Services
+            </a>
+          </div>
+          <p class="hero-note">
+            WhatsApp direct: <a href="https://wa.me/27618400858" target="_blank" rel="noopener noreferrer">061 840 0858</a>
+          </p>
+        </div>
+
+        <div class="hero-image">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <span class="hero-tag">Active Tenders</span>
+              <span class="hero-pill">CIDB Compliant</span>
+            </div>
+            <div class="hero-card-body">
+              <div class="hero-metric-row">
+                <div class="hero-metric">
+                  <div class="hero-metric-label">Projects Delivered</div>
+                  <div class="hero-metric-value">50+ sites</div>
+                </div>
+                <div class="hero-metric">
+                  <div class="hero-metric-label">On-Time Completion</div>
+                  <div class="hero-metric-value">98%</div>
+                </div>
+              </div>
+              <p>
+                Civil works, road upgrades, resurfacing, stormwater, paving, concrete and structural
+                works, small to medium scale building, and maintenance contracts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section bg-light">
+      <div class="container">
+        <h2 class="section-title">Core Services</h2>
+        <p class="section-subtitle">
+          Vienkies Construction provides end‑to‑end solutions in construction and security, from tender submissions
+          and pricing to full site delivery and ongoing guarding services.
+        </p>
+
+        <div class="grid-3">
+          <article class="service-card">
+            <div class="service-icon">🛣️</div>
+            <h3>Road Works & Surfacing</h3>
+            <p>
+              New road construction, reseals, asphalt surfacing, pothole repairs, line marking and
+              general road maintenance.
+            </p>
+            <div class="service-meta">
+              Municipal & provincial roads • Access roads • Parking areas
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🏗️</div>
+            <h3>Civil & Structural Works</h3>
+            <p>
+              Concrete works, foundations, retaining structures, stormwater, culverts, kerbing,
+              paving and related infrastructure.
+            </p>
+            <div class="service-meta">
+              Bridges • Drainage • Platforms • Site works
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🛡️</div>
+            <h3>Security Services (PSIRA)</h3>
+            <p>
+              PSIRA‑compliant guarding and security solutions for sites, depots, buildings and road projects,
+              including day and night shift guards.
+            </p>
+            <div class="service-meta">
+              Site security • Access control • Guarding services
+            </div>
+          </article>
+        </div>
+
+        <div class="center">
+          <a class="btn outline-dark"
+             href="https://wa.me/27618400858?text=Hi%2C%20please%20send%20your%20company%20profile%20and%20services."
+             target="_blank"
+             rel="noopener noreferrer">
+            Request Company Profile on WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects / Experience Section -->
+    <section id="projects" class="section">
+      <div class="container project-layout">
+        <div>
+          <div class="project-tag">Experience & Capability</div>
+          <h2 class="section-title">Proven Delivery on Site</h2>
+          <p class="section-subtitle">
+            Our team has experience on a range of civil and road projects, working under strict
+            safety, quality and programme requirements.
+          </p>
+
+          <ul class="project-list">
+            <li>Upgrading and resealing of municipal roads and intersections</li>
+            <li>Construction of access roads, parking areas and internal roads for developments</li>
+            <li>Stormwater installations and repairs: pipes, manholes, channels and culverts</li>
+            <li>Paving works for sidewalks, yards, complexes and industrial areas</li>
+            <li>Concrete works including foundations, slabs, ramps and structural elements</li>
+            <li>Deployment of PSIRA‑compliant security guards for sites, depots and facilities</li>
+          </ul>
+        </div>
+
+        <aside class="project-stats">
+          <h3>Key Information for Tenders</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-label">Company</div>
+              <div class="stat-value">Vienkies Construction</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Scope</div>
+              <div class="stat-value">Civil, Roads, Building, Security</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Location</div>
+              <div class="stat-value">Operating across South Africa</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Contact</div>
+              <div class="stat-value">WhatsApp: 061 840 0858</div>
+            </div>
+          </div>
+          <p class="contact-note">
+            Request compliance documents (tax, CIDB, CSD, B‑BBEE, COIDA, safety file, etc.) directly via WhatsApp.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section bg-light">
+      <div class="container why-grid">
+        <div>
+          <h2 class="section-title">Why Choose Vienkies Construction</h2>
+          <p class="section-subtitle">
+            We focus on safe, quality work, clear communication and reliable delivery for every
+            client, regardless of project size.
+          </p>
+
+          <ul class="bullet-list">
+            <li>
+              <span class="bullet-dot"></span>
+              <span><strong>Hands‑on management</strong> from site establishment to final handover.</span>
+            </li>
+            <li>
+              <span class="bullet-dot"></span>
+              <span><strong>Transparent costing</strong> and variation management, aligned with tender documents.</span>
+            </li>
+            <li>
+              <span class="bullet-dot"></span>
+              <span><strong>Safety‑first approach</strong> with trained teams and compliant safety files.</span>
+            </li>
+            <li>
+              <span class="bullet-dot"></span>
+              <span><strong>Reliable plant and labour</strong> to meet programme and quality requirements.</span>
+            </li>
+            <li>
+              <span class="bullet-dot"></span>
+              <span><strong>PSIRA‑aligned security</strong> support to protect sites, materials and people.</span>
+            </li>
+          </ul>
+
+          <div class="badge-strip">
+            <div class="badge">Roads & Earthworks</div>
+            <div class="badge">Stormwater & Drainage</div>
+            <div class="badge">Paving & Concrete</div>
+            <div class="badge">Security & Guarding</div>
+            <div class="badge">Tender Partner</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <strong>Need pricing or a subcontractor for your tender?</strong><br /><br />
+          Send the bill of quantities or scope via WhatsApp and we will assist with pricing, planning and
+          execution. We work with main contractors, consulting engineers, municipalities and private clients.
+          <br /><br />
+          You will receive professional communication and clear documentation throughout the project.
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section bg-dark">
+      <div class="container contact-content">
+        <div>
+          <h2 class="section-title light">Contact & Tender Enquiries</h2>
+          <p class="section-subtitle light">
+            For pricing, subcontracting or tender support, contact Vienkies Construction on WhatsApp
+            and attach your documents or scope.
+          </p>
+        </div>
+        <div class="contact-details">
+          <p class="contact-line">
+            WhatsApp:
+            <a href="https://wa.me/27618400858" target="_blank" rel="noopener noreferrer">
+              061 840 0858
+            </a>
+          </p>
+          <p class="contact-line">
+            Click below to start a WhatsApp chat with Vienkies Construction:
+          </p>
+          <a class="btn primary full-width"
+             href="https://wa.me/27618400858?text=Hi%2C%20I%27d%20like%20to%20discuss%20a%20construction%20project%20or%20tender."
+             target="_blank"
+             rel="noopener noreferrer">
+            Message on WhatsApp
+          </a>
+          <p class="contact-note">
+            Please include your name, company, project location and scope so we can respond efficiently.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; <span id="year"></span> Vienkies Construction. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
